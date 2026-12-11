@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { CANONICAL_URL, PAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/constants";
 
@@ -79,6 +80,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={manrope.variable}>
+      <head>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-MQ3GNQ6D"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+        </Script>
+      </head>
       <body className="min-h-screen font-sans">
         <a
           href={`${PAGE_PATH}#main`}
