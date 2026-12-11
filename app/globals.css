@@ -3,35 +3,34 @@
 @tailwind utilities;
 
 :root {
-  --gold: #c5a059;
-  --gold-dark: #d4b06a;
-  --ink: #fafafa;
-  --ink-muted: #a1a1aa;
-  --surface: #09090b;
-  --surface-muted: #18181b;
-  --surface-card: #0f0f12;
-  --line: #27272a;
-  --up: #4ade80;
-  --down: #f87171;
+  --gold: #9a7328;
+  --gold-dark: #7d5c1e;
+  --ink: #18181b;
+  --ink-muted: #52525b;
+  --surface: #fafaf9;
+  --surface-muted: #f4f4f5;
+  --surface-card: #ffffff;
+  --line: #e4e4e7;
+  --up: #16a34a;
+  --down: #dc2626;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   @apply bg-surface text-ink antialiased;
   font-feature-settings: "tnum" 1, "lnum" 1;
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(197, 160, 89, 0.12), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(255, 255, 255, 0.03), transparent);
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(197, 160, 89, 0.14), transparent);
   background-attachment: fixed;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--gold) 35%, transparent);
-  color: #fff;
+  background: color-mix(in srgb, var(--gold) 25%, transparent);
+  color: var(--ink);
 }
 
 .tabular {

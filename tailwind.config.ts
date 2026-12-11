@@ -9,28 +9,28 @@ const config: Config = {
     extend: {
       colors: {
         gold: {
-          DEFAULT: "#C5A059",
-          dark: "#D4B06A",
-          soft: "#2A2418",
+          DEFAULT: "#9A7328",
+          dark: "#7D5C1E",
+          soft: "#F7F0E1",
         },
         ink: {
-          DEFAULT: "#FAFAFA",
-          muted: "#A1A1AA",
+          DEFAULT: "#18181B",
+          muted: "#52525B",
         },
         surface: {
-          DEFAULT: "#09090B",
-          muted: "#18181B",
-          card: "#0F0F12",
+          DEFAULT: "#FAFAF9",
+          muted: "#F4F4F5",
+          card: "#FFFFFF",
         },
-        line: "#27272A",
-        up: "#4ADE80",
-        down: "#F87171",
+        line: "#E4E4E7",
+        up: "#16A34A",
+        down: "#DC2626",
       },
       fontFamily: {
         sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        soft: "0 0 0 1px rgba(255,255,255,0.03), 0 8px 24px rgba(0,0,0,0.35)",
+        soft: "0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06)",
       },
       borderRadius: {
         xl: "0.75rem",

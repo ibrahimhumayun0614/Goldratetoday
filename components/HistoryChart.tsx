@@ -112,24 +112,24 @@ export function HistoryChart() {
                     <stop offset="100%" stopColor="#C5A059" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="#27272A" strokeDasharray="3 3" />
+                <CartesianGrid stroke="#E4E4E7" strokeDasharray="3 3" />
                 <XAxis
                   dataKey="date"
-                  tick={{ fill: "#A1A1AA", fontSize: 12 }}
+                  tick={{ fill: "#52525B", fontSize: 12 }}
                   tickMargin={8}
                   minTickGap={28}
                 />
                 <YAxis
-                  tick={{ fill: "#A1A1AA", fontSize: 12 }}
+                  tick={{ fill: "#52525B", fontSize: 12 }}
                   width={64}
                   tickFormatter={(v: number) => `${v}`}
                 />
                 <Tooltip
                   contentStyle={{
                     borderRadius: 8,
-                    borderColor: "#27272A",
-                    background: "#18181B",
-                    color: "#FAFAFA",
+                    borderColor: "#E4E4E7",
+                    background: "#FFFFFF",
+                    color: "#18181B",
                     fontSize: 13,
                   }}
                   formatter={(value: number) => [
@@ -140,11 +140,11 @@ export function HistoryChart() {
                 <Area
                   type="monotone"
                   dataKey="pricePerGram24k"
-                  stroke="#C5A059"
+                  stroke="#B08A3E"
                   strokeWidth={2}
                   fill="url(#goldFill)"
                   dot={false}
-                  activeDot={{ r: 4, fill: "#D4B06A" }}
+                  activeDot={{ r: 4, fill: "#9A7328" }}
                 />
               </AreaChart>
             </ResponsiveContainer>
