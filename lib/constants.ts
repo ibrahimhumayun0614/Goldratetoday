@@ -20,6 +20,6 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://example.com"
 ).replace(/\/$/, "");
 
-export const PAGE_PATH = "/gold-rate-today/";
+export const PAGE_PATH = "/";
 
 export const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;

@@ -28,9 +28,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000/gold-rate-today/](http://localhost:3000/gold-rate-today/).
+Open [http://localhost:3000/](http://localhost:3000/).
 
-`/` redirects to `/gold-rate-today/`.
+`/gold-rate-today/` permanently redirects to `/`.
 
 ## Environment
 
@@ -87,7 +87,7 @@ Works on **Vercel**, **Cloudflare** (OpenNext / Node compatible), or **Hostinger
 ## Project structure
 
 ```
-app/gold-rate-today/   Landing page (SSR)
+app/page.tsx           Landing page (SSR)
 app/api/gold/          Cached live price JSON
 app/api/gold/history/  Optional history JSON
 components/            UI sections
