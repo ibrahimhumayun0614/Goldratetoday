@@ -8,20 +8,25 @@ import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { HistoryChart } from "@/components/HistoryChart";
 import { getGoldSnapshot } from "@/lib/gold-api";
 import { getUsdInrRate } from "@/lib/fx";
-import { pageMetadata } from "@/lib/seo";
+import {
+  HOME_DESCRIPTION,
+  HOME_KEYWORDS,
+  HOME_TITLE,
+  pageMetadata,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 const PATH = "/";
-const TITLE = "Gold Rate Today in UAE | Live Dubai 24K, 22K, 21K & 18K";
-const DESCRIPTION =
-  "Check today's gold rate in UAE and Dubai. View updated 24K, 22K, 21K and 18K gold prices in AED per gram, tola and ounce.";
 
-export const metadata: Metadata = pageMetadata({
-  path: PATH,
-  title: TITLE,
-  description: DESCRIPTION,
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    path: PATH,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  }),
+  keywords: HOME_KEYWORDS,
+};
 
 export default async function HomePage() {
   const [data, usdInr] = await Promise.all([getGoldSnapshot(), getUsdInrRate()]);
@@ -30,10 +35,10 @@ export default async function HomePage() {
     <PageShell
       data={data}
       path={PATH}
-      title={TITLE}
-      description={DESCRIPTION}
+      title={HOME_TITLE}
+      description={HOME_DESCRIPTION}
       heading="Gold Rate Today in UAE"
-      intro="Live 24K, 22K, 21K and 18K gold prices in Dubai and across the United Arab Emirates."
+      intro="Dubai gold rate today: live 24K, 22K, 21K, 18K and 14K gold prices per gram in AED for Dubai, Abu Dhabi, Sharjah, Ajman and across the United Arab Emirates."
     >
       {data ? <PriceCards data={data} /> : <LoadingSkeleton />}
       <PriceTable data={data} />

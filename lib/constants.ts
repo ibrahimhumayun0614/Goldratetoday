@@ -9,7 +9,7 @@ export const DEFAULT_REFRESH_MINUTES = 5;
 /** Show "Live" when source data is newer than this many minutes. */
 export const LIVE_THRESHOLD_MINUTES = 10;
 
-export const PURITIES = [24, 22, 21, 18] as const;
+export const PURITIES = [24, 22, 21, 18, 14] as const;
 export type Purity = (typeof PURITIES)[number];
 
 export const GRAM_BREAKDOWNS = [1, 5, 8, 10] as const;

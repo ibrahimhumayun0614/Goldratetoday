@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { CANONICAL_URL, PAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { HOME_DESCRIPTION, HOME_KEYWORDS, HOME_TITLE } from "@/lib/seo";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -19,29 +20,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Gold Rate Today in UAE | Live Dubai 24K, 22K, 21K & 18K",
+    default: HOME_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Check today's gold rate in UAE and Dubai. View updated 24K, 22K, 21K and 18K gold prices in AED per gram, tola and ounce.",
-  keywords: [
-    "Gold Rate Today",
-    "Gold Price Today",
-    "Gold Rate Today UAE",
-    "Gold Rate Today Dubai",
-    "Dubai Gold Rate Today",
-    "22K Gold Rate Today",
-    "24K Gold Rate Today",
-    "Gold Price Per Gram UAE",
-    "Gold Price in Dubai",
-    "1 Tola Gold Price in Dubai",
-    "Abu Dhabi gold rate today",
-    "Sharjah gold rate today",
-    "Ajman gold rate today",
-    "gold rate in UAE per gram",
-    "gold rate in Dubai today in Indian rupees",
-    "18k gold rate today in UAE",
-  ],
+  description: HOME_DESCRIPTION,
+  keywords: HOME_KEYWORDS,
   authors: [{ name: SITE_NAME }],
   alternates: {
     canonical: CANONICAL_URL,
@@ -49,17 +32,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: CANONICAL_URL,
-    title: "Gold Rate Today in UAE | Live Dubai 24K, 22K, 21K & 18K",
-    description:
-      "Check today's gold rate in UAE and Dubai. View updated 24K, 22K, 21K and 18K gold prices in AED per gram, tola and ounce.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     siteName: SITE_NAME,
     locale: "en_AE",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gold Rate Today in UAE | Live Dubai 24K, 22K, 21K & 18K",
-    description:
-      "Live indicative 24K, 22K, 21K and 18K gold rates in AED for Dubai and the UAE.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
   robots: {
     index: true,

@@ -36,7 +36,7 @@ export function Footer({ data }: { data: GoldSnapshot }) {
           <h2 className="mt-4 text-sm font-semibold text-ink">Methodology</h2>
           <p className="mt-2 text-sm leading-6 text-ink-muted">
             USD per troy ounce × {data.usdAedRate} ÷ 31.1034768 = 24K AED/gram.
-            Lower karats scale by 22/24, 21/24 and 18/24. 1 tola = 11.6638038 g.
+            Lower karats scale by 22/24, 21/24, 18/24 and 14/24. 1 tola = 11.6638038 g.
           </p>
         </div>
 

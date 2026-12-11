@@ -246,7 +246,7 @@ export async function getGoldSnapshot(force = false): Promise<GoldSnapshot> {
 }
 
 export async function getGoldHistory(
-  range: "7d" | "30d" | "90d" | "1y",
+  range: "10d" | "30d" | "90d" | "1y",
 ): Promise<HistoryResponse> {
   const cached = getCachedHistory(range);
   if (cached) return cached;
@@ -265,7 +265,7 @@ export async function getGoldHistory(
 
   const now = Math.floor(Date.now() / 1000);
   const days =
-    range === "7d" ? 7 : range === "30d" ? 30 : range === "90d" ? 90 : 365;
+    range === "10d" ? 10 : range === "30d" ? 30 : range === "90d" ? 90 : 365;
   const start = now - days * 24 * 60 * 60;
 
   try {

@@ -1,7 +1,7 @@
 export function LoadingSkeleton() {
   return (
-    <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-      {Array.from({ length: 4 }).map((_, i) => (
+    <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+      {Array.from({ length: 5 }).map((_, i) => (
         <div
           key={i}
           className="animate-pulse rounded-xl border border-line bg-surface-card p-5"

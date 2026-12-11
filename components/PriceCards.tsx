@@ -22,7 +22,7 @@ export function PriceCards({ data }: { data: GoldSnapshot }) {
 
   return (
     <section aria-label="Live gold prices by purity" className="mt-8">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
         {data.prices.map((price) => {
           const up = (price.changeAed ?? 0) > 0;
           const down = (price.changeAed ?? 0) < 0;
@@ -47,7 +47,7 @@ export function PriceCards({ data }: { data: GoldSnapshot }) {
                 </span>
               </div>
 
-              <p className="mt-4 tabular text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2rem]">
+              <p className="mt-4 tabular text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[1.75rem]">
                 {formatAed(price.perGram)}
               </p>
 

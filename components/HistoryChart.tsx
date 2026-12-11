@@ -14,7 +14,7 @@ import type { HistoryResponse } from "@/lib/types";
 import { formatAed } from "@/lib/format";
 
 const RANGES = [
-  { id: "7d", label: "7 Days" },
+  { id: "10d", label: "10 Days" },
   { id: "30d", label: "30 Days" },
   { id: "90d", label: "90 Days" },
   { id: "1y", label: "1 Year" },
@@ -72,8 +72,8 @@ export function HistoryChart() {
             Gold Price History in UAE
           </h2>
           <p className="mt-1 text-sm text-ink-muted">
-            Indicative 24K AED per gram — useful for gold rate Dubai last 10
-            days and longer trends when history is available.
+            Indicative 24K AED per gram. Track the gold rate in Dubai over the
+            last 10 days, 30 days, 90 days or a full year.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
