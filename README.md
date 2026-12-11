@@ -40,8 +40,8 @@ Open [http://localhost:3000/](http://localhost:3000/).
 | `GOLD_API_KEY` | Optional. Needed for gold-api history chart, or required for `naif` |
 | `GOLD_REFRESH_INTERVAL_MINUTES` | Default `5` |
 | `USD_AED_REFERENCE_RATE` | Default `3.6725` |
-| `USD_INR_REFERENCE_RATE` | Approx INR conversion for on-page context |
-| `NEXT_PUBLIC_SITE_URL` | Canonical / OG base URL |
+| `USD_INR_REFERENCE_RATE` | Fallback USD→INR when the live rate from open.er-api.com is unavailable |
+| `NEXT_PUBLIC_SITE_URL` | Canonical / OG base URL (defaults to the Vercel production URL) |
 | `NEXT_PUBLIC_SITE_NAME` | Default `Gold Rate Today` |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Search Console meta (optional) |
 

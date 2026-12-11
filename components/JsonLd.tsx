@@ -1,9 +1,19 @@
-import { CANONICAL_URL, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import type { GoldSnapshot } from "@/lib/types";
 import { formatAed } from "@/lib/format";
 import { safeJsonLd } from "@/lib/security";
 
-export function JsonLd({ data }: { data: GoldSnapshot }) {
+export function JsonLd({
+  data,
+  name,
+  url,
+  description,
+}: {
+  data: GoldSnapshot;
+  name: string;
+  url: string;
+  description: string;
+}) {
   const priceText =
     data.prices.length > 0
       ? data.prices
@@ -14,14 +24,13 @@ export function JsonLd({ data }: { data: GoldSnapshot }) {
   const webpage = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Gold Rate Today in UAE | Live Dubai 24K, 22K, 21K & 18K",
-    url: CANONICAL_URL,
-    description:
-      "Check today's gold rate in UAE and Dubai. View updated 24K, 22K, 21K and 18K gold prices in AED per gram, tola and ounce.",
+    name,
+    url,
+    description,
     isPartOf: {
       "@type": "WebSite",
       name: SITE_NAME,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
     },
     about: {
       "@type": "Thing",

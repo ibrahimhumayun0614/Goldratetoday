@@ -19,7 +19,6 @@ export function Footer({ data }: { data: GoldSnapshot }) {
             Simple, fast UAE gold rate information for Dubai and the Emirates.
           </p>
         </div>
-
         <div>
           <h2 className="text-sm font-semibold text-ink">Data source</h2>
           <p className="mt-2 text-sm text-ink-muted">

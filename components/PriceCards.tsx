@@ -38,9 +38,9 @@ export function PriceCards({ data }: { data: GoldSnapshot }) {
                   <p className="text-xs font-medium uppercase tracking-wide text-ink-muted">
                     {price.purity}K Gold
                   </p>
-                  <h2 className="mt-1 text-sm font-semibold text-ink">
+                  <p className="mt-1 text-sm font-semibold text-ink">
                     AED / gram
-                  </h2>
+                  </p>
                 </div>
                 <span className="rounded-md border border-gold/20 bg-gold-soft px-2 py-1 text-xs font-semibold text-gold">
                   {price.purity}K
@@ -88,7 +88,7 @@ export function PriceCards({ data }: { data: GoldSnapshot }) {
 
       <p className="mt-3 text-xs text-ink-muted sm:text-sm">{data.note}</p>
       {data.status === "stale" && (
-        <p className="mt-2 text-sm font-medium text-amber-400">
+        <p className="mt-2 text-sm font-medium text-amber-700">
           Stale-data warning: displaying the last successful update.
         </p>
       )}

@@ -1,6 +1,5 @@
 import {
   DEFAULT_USD_AED,
-  DEFAULT_USD_INR,
   PURITIES,
   TOLA_GRAMS,
   TROY_OUNCE_GRAMS,
@@ -11,11 +10,6 @@ import type { PurityPrice } from "./types";
 export function getUsdAedRate(): number {
   const raw = Number(process.env.USD_AED_REFERENCE_RATE);
   return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_USD_AED;
-}
-
-export function getUsdInrRate(): number {
-  const raw = Number(process.env.USD_INR_REFERENCE_RATE);
-  return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_USD_INR;
 }
 
 export function usdOunceToAedPerGram24k(

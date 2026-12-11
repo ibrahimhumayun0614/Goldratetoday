@@ -3,7 +3,12 @@ import { TOLA_GRAMS } from "@/lib/constants";
 import { formatAed } from "@/lib/format";
 import { safeJsonLd } from "@/lib/security";
 
-function faqItems(data: GoldSnapshot) {
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+function faqItems(data: GoldSnapshot): FaqItem[] {
   const p22 = data.prices.find((p) => p.purity === 22);
   const p24 = data.prices.find((p) => p.purity === 24);
   const available = data.prices.length > 0;
@@ -50,9 +55,13 @@ function faqItems(data: GoldSnapshot) {
   ];
 }
 
-export function Faq({ data }: { data: GoldSnapshot }) {
-  const items = faqItems(data);
-
+export function FaqSection({
+  items,
+  subtitle,
+}: {
+  items: FaqItem[];
+  subtitle: string;
+}) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -78,9 +87,7 @@ export function Faq({ data }: { data: GoldSnapshot }) {
       >
         Frequently asked questions
       </h2>
-      <p className="mt-1 text-sm text-ink-muted">
-        Quick answers about gold rate today in UAE and Dubai.
-      </p>
+      <p className="mt-1 text-sm text-ink-muted">{subtitle}</p>
 
       <div className="mt-5 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface-card shadow-soft">
         {items.map((item) => (
@@ -98,5 +105,14 @@ export function Faq({ data }: { data: GoldSnapshot }) {
         ))}
       </div>
     </section>
+  );
+}
+
+export function Faq({ data }: { data: GoldSnapshot }) {
+  return (
+    <FaqSection
+      items={faqItems(data)}
+      subtitle="Quick answers about gold rate today in UAE and Dubai."
+    />
   );
 }

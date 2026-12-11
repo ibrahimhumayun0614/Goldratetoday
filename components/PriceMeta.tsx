@@ -15,7 +15,7 @@ export function PriceMeta({ data }: { data: GoldSnapshot }) {
     data.status === "live"
       ? "bg-emerald-500/10 text-up border-emerald-500/30"
       : data.status === "stale"
-        ? "bg-amber-500/10 text-amber-400 border-amber-500/30"
+        ? "bg-amber-500/10 text-amber-700 border-amber-500/30"
         : "bg-red-500/10 text-down border-red-500/30";
 
   return (

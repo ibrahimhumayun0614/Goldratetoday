@@ -7,7 +7,15 @@ import {
 } from "@/lib/convert";
 import { formatAed } from "@/lib/format";
 
-export function PriceTable({ data }: { data: GoldSnapshot }) {
+export function PriceTable({
+  data,
+  heading = "Today's Gold Price in UAE",
+  breakdownHeading = "Gold rate in UAE per gram breakdown",
+}: {
+  data: GoldSnapshot;
+  heading?: string;
+  breakdownHeading?: string;
+}) {
   const rows = data.prices;
 
   return (
@@ -17,7 +25,7 @@ export function PriceTable({ data }: { data: GoldSnapshot }) {
           id="price-table-heading"
           className="text-xl font-semibold tracking-tight text-ink sm:text-2xl"
         >
-          Today&apos;s Gold Price in UAE
+          {heading}
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
           Gold rate in UAE per gram, plus 10 grams, 1 tola and 1 troy ounce —
@@ -93,7 +101,7 @@ export function PriceTable({ data }: { data: GoldSnapshot }) {
         <div className="mt-6 overflow-hidden rounded-xl border border-line bg-surface-card shadow-soft">
           <div className="border-b border-line bg-surface-muted px-4 py-3 sm:px-5">
             <h3 className="text-sm font-semibold text-ink">
-              Gold rate in UAE per gram breakdown
+              {breakdownHeading}
             </h3>
             <p className="mt-0.5 text-xs text-ink-muted">
               Common jewellery weights: 1g, 5g, 8g and 10g.

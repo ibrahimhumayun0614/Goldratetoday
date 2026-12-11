@@ -1,17 +1,24 @@
 import type { GoldSnapshot } from "@/lib/types";
-import { aedToInr, getUsdInrRate } from "@/lib/convert";
-import { formatAed, formatInr } from "@/lib/format";
+import type { UsdInrRate } from "@/lib/fx";
+import { aedToInr } from "@/lib/convert";
+import { formatAed, formatInr, formatNumber } from "@/lib/format";
 import { TOLA_GRAMS } from "@/lib/constants";
 
-export function SeoContent({ data }: { data: GoldSnapshot }) {
+export function SeoContent({
+  data,
+  usdInr,
+}: {
+  data: GoldSnapshot;
+  usdInr: UsdInrRate;
+}) {
   const price22 = data.prices.find((p) => p.purity === 22);
   const price24 = data.prices.find((p) => p.purity === 24);
   const price18 = data.prices.find((p) => p.purity === 18);
-  const usdInr = getUsdInrRate();
   const inr22 =
     price22 && data.usdAedRate
-      ? aedToInr(price22.perGram, usdInr, data.usdAedRate)
+      ? aedToInr(price22.perGram, usdInr.rate, data.usdAedRate)
       : null;
+  const inrPerAed = usdInr.rate / data.usdAedRate;
   const tola22 =
     price22 != null
       ? Math.round(price22.perGram * TOLA_GRAMS * 100) / 100
@@ -88,12 +95,12 @@ export function SeoContent({ data }: { data: GoldSnapshot }) {
               </h3>
               <p>
                 For visitors comparing markets, 1 gram of indicative 22K gold in
-                Dubai is about {formatAed(price22.perGram)} (
-                {formatInr(inr22)} using a reference USD/INR of {usdInr}). India
-                retail prices can differ because of import duty, GST, making
-                charges and local demand. Treat the rupee figure as an
-                approximate conversion of the UAE indicative rate, not a live
-                India jewellery quote.
+                Dubai is about {formatAed(price22.perGram)} ({formatInr(inr22)}{" "}
+                at {usdInr.live ? "today's" : "a reference"} rate of about ₹
+                {formatNumber(inrPerAed)} per AED). India retail prices can
+                differ because of import duty, GST, making charges and local
+                demand. Treat the rupee figure as an approximate conversion of
+                the UAE indicative rate, not a live                 India jewellery quote.
               </p>
             </>
           )}
