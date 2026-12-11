@@ -1,0 +1,31 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# next
+.next
+out
+build
+
+# env
+.env
+.env.local
+.env.*.local
+
+# debug / os
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# typescript
+next-env.d.ts
+*.tsbuildinfo
+
+# local cache (keep folder via .gitkeep)
+data/gold-cache.json
+
+# local tooling / audit packs — do not ship with the site
+security-audit-skill-main/
